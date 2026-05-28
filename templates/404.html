@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - Prabhu Dayal Hospital{% endblock %}
+
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center bg-gray-50 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-lg w-full text-center">
+        <div class="mb-8 relative inline-block">
+            <h1 class="text-9xl font-extrabold text-gray-200 tracking-widest select-none">404</h1>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="bg-blue-50 p-4 rounded-full">
+                    <i data-lucide="stethoscope" class="w-16 h-16 text-blue-600"></i>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Page Not Found</h2>
+        <p class="text-lg text-gray-600 mb-8">Oops! The page you are looking for does not exist. It might have been moved or deleted.</p>
+        
+        <a href="/" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 transition-all duration-200 shadow-lg shadow-blue-200 gap-2">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            Go Back Home
+        </a>
+    </div>
+</div>
+{% endblock %}

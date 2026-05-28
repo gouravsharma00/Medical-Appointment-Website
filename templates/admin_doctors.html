@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Doctors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-100 flex h-screen overflow-hidden">
+
+    <!-- Sidebar (Replicated for consistency) -->
+    <aside class="hidden md:flex md:flex-col w-64 bg-white border-r border-gray-200">
+        <div class="flex items-center justify-center h-16 border-b border-gray-200">
+            <h1 class="text-xl font-bold text-blue-600">Admin Portal</h1>
+        </div>
+        <nav class="flex-1 px-4 py-4 space-y-2">
+            <a href="/admin" class="flex items-center px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-colors">
+                <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i> Dashboard
+            </a>
+            <a href="/admin#appointments" class="flex items-center px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-colors">
+                <i data-lucide="calendar" class="w-5 h-5 mr-3"></i> Appointments
+            </a>
+            <a href="/admin/services" class="flex items-center px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-colors">
+                <i data-lucide="activity" class="w-5 h-5 mr-3"></i> Treatments
+            </a>
+            <a href="/admin/patients" class="flex items-center px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-colors">
+                <i data-lucide="users" class="w-5 h-5 mr-3"></i> Patient Database
+            </a>
+            <a href="/admin/add_patient" class="flex items-center px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-colors">
+                <i data-lucide="user-plus" class="w-5 h-5 mr-3"></i> Register Patient
+            </a>
+            <a href="/admin/doctors" class="flex items-center px-4 py-2 text-gray-700 bg-gray-100 rounded-md transition-colors font-medium">
+                <i data-lucide="stethoscope" class="w-5 h-5 mr-3 text-blue-600"></i> Doctor Requests
+            </a>
+            <div class="pt-4 pb-2"><div class="border-t border-gray-200"></div></div>
+            <a href="/" class="flex items-center px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-md transition-colors">
+                <i data-lucide="home" class="w-5 h-5 mr-3"></i> Back to Website
+            </a>
+            <a href="/logout" class="flex items-center px-4 py-2 text-red-600 hover:bg-red-50 rounded-md transition-colors">
+                <i data-lucide="log-out" class="w-5 h-5 mr-3"></i> Logout
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <header class="bg-white shadow-sm h-16 flex items-center px-6">
+            <h2 class="text-lg font-semibold text-gray-800">Doctor Management</h2>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6">
+            
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="mb-6 p-4 rounded-md {{ 'bg-green-100 text-green-700' if category == 'success' else 'bg-blue-100 text-blue-700' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Pending Requests -->
+            <div class="mb-8">
+                <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center gap-2">
+                    <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">{{ pending_doctors|length }}</span>
+                    Pending Approvals
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {% for doctor in pending_doctors %}
+                    <div class="bg-white border border-yellow-200 rounded-lg p-6 shadow-sm flex items-start gap-4">
+                        <img src="{{ doctor.photo_url }}" class="w-16 h-16 rounded-full object-cover border border-gray-200">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-gray-900">{{ doctor.name }}</h4>
+                            <p class="text-sm text-blue-600 font-medium">{{ doctor.specialization }} • {{ doctor.experience }} Yrs Exp</p>
+                            <p class="text-sm text-gray-500 mt-1 line-clamp-2">{{ doctor.bio }}</p>
+                            <div class="mt-4 flex gap-3">
+                                <a href="/admin/approve_doctor/{{ doctor.id }}" class="bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-green-700 transition">Approve</a>
+                                <a href="/admin/reject_doctor/{{ doctor.id }}" class="bg-red-50 text-red-600 border border-red-200 px-4 py-2 rounded-md text-sm font-medium hover:bg-red-100 transition" onclick="return confirm('Reject this application?')">Reject</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="text-gray-500 text-sm italic col-span-2">No pending requests.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Active Doctors -->
+            <div>
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Active Doctors</h3>
+                <div class="bg-white shadow rounded-lg overflow-hidden">
+                    <ul class="divide-y divide-gray-200">
+                        {% for doctor in active_doctors %}
+                        <li class="px-6 py-4 flex items-center justify-between hover:bg-gray-50">
+                            <div class="flex items-center gap-4">
+                                <img src="{{ doctor.photo_url }}" class="w-10 h-10 rounded-full object-cover">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">{{ doctor.name }}</p>
+                                    <p class="text-xs text-gray-500">{{ doctor.specialization }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Active</span>
+                                <a href="/admin/reject_doctor/{{ doctor.id }}" class="text-red-600 hover:text-red-900 text-sm font-medium" onclick="return confirm('Remove this doctor from the platform?')">Remove</a>
+                            </div>
+                        </li>
+                        {% else %}
+                        <li class="px-6 py-4 text-center text-gray-500 italic">No active doctors found.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

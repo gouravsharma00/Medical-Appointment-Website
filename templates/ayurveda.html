@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Prabhu Dayal Ayurveda - Ancient Wisdom{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section: Nature Theme -->
+<div class="relative bg-stone-900 py-24 lg:py-32 overflow-hidden">
+    <!-- Background Image with Overlay -->
+    <div class="absolute inset-0 opacity-50">
+        <img src="https://images.unsplash.com/photo-1545247181-516773cae754?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-green-900/50 to-stone-900/90"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+        <span class="text-amber-400 font-bold tracking-widest uppercase text-sm mb-4 block">Holistic Healing</span>
+        <h1 class="text-5xl md:text-6xl font-serif font-bold text-stone-50 mb-6">Ancient Wisdom, <br/><span class="text-green-400">Modern Healing</span></h1>
+        <p class="text-xl text-stone-200 max-w-2xl mx-auto leading-relaxed font-light">
+            Restore balance to your mind, body, and soul with our authentic Ayurvedic therapies tailored to your unique constitution.
+        </p>
+    </div>
+</div>
+
+<!-- Info Section: Why Choose Ayurveda? -->
+<div class="bg-stone-100 py-16 border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-green-900 font-serif">Why Choose Ayurveda?</h2>
+            <div class="w-24 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-6 bg-white rounded-2xl shadow-sm border border-stone-200">
+                <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4 text-green-700">
+                    <i data-lucide="leaf" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">100% Natural</h3>
+                <p class="text-stone-600 text-sm">Pure organic herbs and oils sourced directly from nature.</p>
+            </div>
+            <div class="p-6 bg-white rounded-2xl shadow-sm border border-stone-200">
+                <div class="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-600">
+                    <i data-lucide="droplet" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">Detoxification</h3>
+                <p class="text-stone-600 text-sm">Deep cleansing therapies to remove toxins and rejuvenate cells.</p>
+            </div>
+            <div class="p-6 bg-white rounded-2xl shadow-sm border border-stone-200">
+                <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-4 text-stone-700">
+                    <i data-lucide="flower-2" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">Inner Balance</h3>
+                <p class="text-stone-600 text-sm">Harmonizing the three doshas (Vata, Pitta, Kapha) for lasting health.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Services Grid -->
+<div class="bg-white py-20">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-green-900 mb-12 text-center font-serif">Our Specialized Therapies</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for service in services %}
+            <div class="bg-stone-50 rounded-xl overflow-hidden border border-green-600/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                <div class="h-56 overflow-hidden relative">
+                    <img src="{{ service.image_url }}" alt="{{ service.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent opacity-60"></div>
+                    <h3 class="absolute bottom-4 left-4 text-xl font-bold text-white font-serif">{{ service.title }}</h3>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <p class="text-stone-600 mb-6 flex-1 text-sm leading-relaxed">{{ service.description }}</p>
+                    <a href="/book?treatment={{ service.title }}" class="block w-full text-center bg-green-700 text-white font-semibold py-3 px-4 rounded-lg hover:bg-green-800 transition-colors shadow-md shadow-green-900/10 flex items-center justify-center gap-2">
+                        <span>Book Now</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Our Healing Process Section -->
+<div class="bg-stone-50 py-24 border-t border-stone-100">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-green-900 font-serif">Our Healing Process</h2>
+            <p class="text-stone-600 mt-4 max-w-2xl mx-auto">We follow a time-tested protocol to ensure deep and lasting recovery.</p>
+        </div>
+        
+        <div class="relative grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <!-- Connector Line (Desktop Only) -->
+            <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-green-200 -z-10"></div>
+
+            <!-- Step 1 -->
+            <div class="relative group">
+                <div class="w-24 h-24 bg-white border-4 border-green-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:border-green-500 transition-colors duration-300">
+                    <i data-lucide="activity" class="w-10 h-10 text-green-700"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">1. Nadi Pariksha</h3>
+                <p class="text-stone-600 text-sm px-4 leading-relaxed">Pulse diagnosis to identify the root cause of imbalance in your body.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative group">
+                <div class="w-24 h-24 bg-white border-4 border-green-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:border-green-500 transition-colors duration-300">
+                    <i data-lucide="sprout" class="w-10 h-10 text-green-700"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">2. Herbal Therapy</h3>
+                <p class="text-stone-600 text-sm px-4 leading-relaxed">Customized detox treatments and pure herbal medicines for healing.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative group">
+                <div class="w-24 h-24 bg-white border-4 border-green-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:border-green-500 transition-colors duration-300">
+                    <i data-lucide="sun" class="w-10 h-10 text-green-700"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-800 mb-2">3. Lifestyle Change</h3>
+                <p class="text-stone-600 text-sm px-4 leading-relaxed">Personalized diet plans and yoga routines for sustainable health.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Patient Stories Section -->
+<div class="bg-green-900 py-24 text-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center font-serif mb-16">Stories of Healing</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Review 1 -->
+            <div class="bg-green-800/50 p-8 rounded-2xl border border-green-700 backdrop-blur-sm hover:bg-green-800 transition duration-300">
+                <div class="flex text-amber-400 mb-4 gap-1">
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                </div>
+                <p class="text-lg text-green-50 italic mb-6 leading-relaxed">"Cured my chronic back pain after 10 years of suffering. The doctors here truly understand the body and treat the root cause."</p>
+                <p class="font-bold text-white">- Rajesh Kumar</p>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-green-800/50 p-8 rounded-2xl border border-green-700 backdrop-blur-sm hover:bg-green-800 transition duration-300">
+                <div class="flex text-amber-400 mb-4 gap-1">
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                </div>
+                <p class="text-lg text-green-50 italic mb-6 leading-relaxed">"The Panchakarma treatment gave me a new life. I feel lighter, energetic, and completely detoxed. Highly recommended."</p>
+                <p class="font-bold text-white">- Sunita Sharma</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>lucide.createIcons();</script>
+{% endblock %}

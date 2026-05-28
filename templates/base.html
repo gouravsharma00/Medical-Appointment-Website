@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Prabhu Dayal Hospital{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-white shadow-sm transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- 1. Logo -->
+                <a href="/" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-[#dc2626] rounded-xl flex items-center justify-center text-white shadow-lg shadow-red-900/20">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-gray-900 text-lg leading-tight tracking-tight">Prabhu Dayal</h1>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest font-semibold">Ayurveda & Physio</p>
+                    </div>
+                </a>
+
+                <!-- 2. Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Home</a>
+                    <a href="/about" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">About</a>
+                    <a href="/treatments" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Treatments</a>
+                    <a href="/ayurveda" class="text-green-700 font-bold hover:text-green-800 transition-colors flex items-center gap-1">
+                        <i data-lucide="flower-2" class="w-4 h-4"></i> Ayurveda
+                    </a>
+                    <a href="/#contact-section" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Contact</a>
+                </div>
+
+                <!-- Desktop Right Actions -->
+                <div class="hidden md:flex items-center gap-4">
+                    {% if session.get('user') %}
+                        <a href="/dashboard" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Dashboard</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Login</a>
+                    {% endif %}
+                    <a href="/book" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-blue-200 transition transform hover:-translate-y-0.5">
+                        Book Appointment
+                    </a>
+                </div>
+
+                <!-- 3. Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Sidebar Overlay -->
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity duration-300 opacity-0"></div>
+
+        <!-- Mobile Sidebar -->
+        <div id="mobile-menu" class="fixed top-0 left-0 w-[280px] h-full bg-white z-50 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <span class="font-bold text-xl text-gray-900">Menu</span>
+                <button id="mobile-menu-close" class="text-gray-500 hover:text-red-500 transition">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-6 px-4 space-y-4">
+                <a href="/" class="block px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition">Home</a>
+                <a href="/about" class="block px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition">About Us</a>
+                <a href="/treatments" class="block px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition">Treatments</a>
+                <a href="/ayurveda" class="block px-4 py-3 rounded-xl bg-green-50 text-green-800 font-bold transition flex items-center gap-2">
+                    <i data-lucide="flower-2" class="w-5 h-5"></i> Ayurveda
+                </a>
+                <a href="/#contact-section" class="block px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition">Contact</a>
+                <a href="/doctors" class="block px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition">Specialists</a>
+                <a href="/videos" class="block px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition">Videos</a>
+                
+                <div class="border-t border-gray-100 my-4 pt-4">
+                    {% if session.get('user') %}
+                        <a href="/dashboard" class="block px-4 py-3 rounded-xl hover:bg-blue-50 text-blue-600 font-bold transition">Dashboard</a>
+                        <a href="/logout" class="block px-4 py-3 rounded-xl hover:bg-red-50 text-red-600 font-medium transition">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="block px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-700 font-medium transition">Login / Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-gray-100">
+                <a href="/book" class="block w-full bg-blue-600 text-white text-center py-4 rounded-xl font-bold shadow-lg shadow-blue-200 active:scale-95 transition">
+                    Book Appointment
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-20">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800 mt-auto">
+        <div class="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                    <i data-lucide="leaf" class="w-4 h-4"></i>
+                </div>
+                <span class="font-bold text-lg text-white">Prabhu Dayal Hospital</span>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-white transition"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+            </div>
+
+            <div class="flex gap-6 text-sm font-medium">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-xs text-gray-600">
+            &copy; 2026 Prabhu Dayal Hospital. All rights reserved.
+        </div>
+    </footer>
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-menu-overlay');
+
+        function toggleMenu() {
+            const isClosed = mobileMenu.classList.contains('-translate-x-full');
+            
+            if (isClosed) {
+                // Open
+                mobileMenu.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                // Close
+                mobileMenu.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        if(menuBtn) {
+            menuBtn.addEventListener('click', toggleMenu);
+            closeBtn.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+        }
+    </script>
+
+    <!-- Start of Tawk.to Script -->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/YOUR_PROPERTY_ID/default'; /* PASTE YOUR REAL TAWK.TO LINK HERE */
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!-- End of Tawk.to Script -->
+</body>
+</html>

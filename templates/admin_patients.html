@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Master Database</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-20">
+        <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center gap-4">
+                    <a href="/admin" class="text-gray-500 hover:text-gray-700 transition">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </a>
+                    <h1 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                        <i data-lucide="users" class="w-5 h-5 text-blue-600"></i> Patient Master Database
+                    </h1>
+                    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">{{ patients|length }} Records</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="exportTableToCSV('patients_list.csv')" class="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm font-medium transition shadow-sm">
+                        <i data-lucide="download" class="w-4 h-4"></i> Export Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toolbar -->
+    <div class="bg-white border-b border-gray-200 px-4 py-3 sticky top-16 z-10 shadow-sm">
+        <div class="relative max-w-md">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i data-lucide="search" class="h-4 w-4 text-gray-400"></i>
+            </div>
+            <input type="text" id="searchInput" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-gray-50 placeholder-gray-500 focus:outline-none focus:bg-white focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out" placeholder="Search by Name, Phone, or City...">
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="flex-1 overflow-auto">
+        <div class="align-middle inline-block min-w-full">
+            <div class="border-b border-gray-200">
+                <table class="min-w-full divide-y divide-gray-200" id="patientTable">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-16">ID</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient Name</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">City</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Address</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for patient in patients %}
+                        <tr class="hover:bg-blue-50 transition-colors even:bg-gray-50">
+                            <td class="px-6 py-3 whitespace-nowrap text-sm text-gray-500">#{{ patient.id }}</td>
+                            <td class="px-6 py-3 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">{{ patient.name }}</div>
+                            </td>
+                            <td class="px-6 py-3 whitespace-nowrap text-sm text-gray-500">{{ patient.email }}</td>
+                            <td class="px-6 py-3 whitespace-nowrap text-sm text-gray-500">{{ patient.phone or '-' }}</td>
+                            <td class="px-6 py-3 whitespace-nowrap text-sm text-gray-500">{{ patient.city or '-' }}</td>
+                            <td class="px-6 py-3 whitespace-nowrap text-sm text-gray-500 max-w-xs truncate" title="{{ patient.address }}">{{ patient.address or '-' }}</td>
+                            <td class="px-6 py-3 whitespace-nowrap text-right text-sm font-medium">
+                                <a href="/admin/patient/{{ patient.id }}" class="text-blue-600 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1 rounded-md transition">View Profile</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // --- SEARCH FUNCTIONALITY ---
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#patientTable tbody tr');
+
+            rows.forEach(row => {
+                let text = row.innerText.toLowerCase();
+                if (text.includes(filter)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // --- EXPORT TO CSV FUNCTIONALITY ---
+        function exportTableToCSV(filename) {
+            let csv = [];
+            let rows = document.querySelectorAll("table tr");
+            
+            for (let i = 0; i < rows.length; i++) {
+                let row = [], cols = rows[i].querySelectorAll("td, th");
+                
+                for (let j = 0; j < cols.length - 1; j++) { // Skip last column (Actions)
+                    // Clean innerText to remove newlines and escape quotes
+                    let data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, "").replace(/"/g, '""');
+                    row.push('"' + data + '"');
+                }
+                csv.push(row.join(","));        
+            }
+
+            let csvFile = new Blob([csv.join("\n")], {type: "text/csv"});
+            let downloadLink = document.createElement("a");
+            downloadLink.download = filename;
+            downloadLink.href = window.URL.createObjectURL(csvFile);
+            downloadLink.style.display = "none";
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+        }
+    </script>
+</body>
+</html>

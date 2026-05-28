@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processing Payment...</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="bg-white p-8 rounded-lg shadow-lg text-center max-w-md w-full">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+        <h2 class="text-xl font-bold mb-2">Initiating Payment...</h2>
+        <p class="text-gray-500 text-sm">Please wait while we open the secure payment gateway.</p>
+        <button id="rzp-button1" class="mt-6 bg-blue-600 text-white px-6 py-2 rounded font-bold hover:bg-blue-700 transition hidden">Pay Now</button>
+    </div>
+
+    <script>
+        var options = {
+            "key": "{{ key_id }}", 
+            "amount": "{{ payment.amount }}", 
+            "currency": "INR",
+            "name": "Prabhu Dayal Premium",
+            "description": "1 Month Access",
+            "order_id": "{{ payment.id }}", 
+            "handler": function (response){
+                var form = document.createElement("form");
+                form.action = "/payment_success";
+                form.method = "POST";
+                
+                var fields = [
+                    {name: 'razorpay_payment_id', value: response.razorpay_payment_id},
+                    {name: 'razorpay_order_id', value: response.razorpay_order_id},
+                    {name: 'razorpay_signature', value: response.razorpay_signature},
+                    {name: 'csrf_token', value: '{{ csrf_token() }}'}
+                ];
+
+                fields.forEach(function(field) {
+                    var input = document.createElement("input");
+                    input.type = "hidden";
+                    input.name = field.name;
+                    input.value = field.value;
+                    form.appendChild(input);
+                });
+
+                document.body.appendChild(form);
+                form.submit();
+            },
+            "prefill": {
+                "name": "{{ user.name }}",
+                "email": "{{ user.email }}",
+                "contact": "{{ user.phone }}"
+            },
+            "theme": {
+                "color": "#dc2626"
+            },
+            "modal": {
+                "ondismiss": function(){
+                    window.location.href = "/videos";
+                }
+            }
+        };
+        var rzp1 = new Razorpay(options);
+        
+        // Open automatically
+        rzp1.open();
+        
+        // Fallback button
+        document.getElementById('rzp-button1').classList.remove('hidden');
+        document.getElementById('rzp-button1').onclick = function(e){
+            rzp1.open();
+            e.preventDefault();
+        }
+    </script>
+</body>
+</html>

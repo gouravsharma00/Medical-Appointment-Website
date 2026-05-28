@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Video - Prabhu Dayal Hospital</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}">
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-lg bg-white/95 backdrop-blur-lg p-8 rounded-[32px] shadow-2xl relative border border-white/20">
+        <a href="/videos" class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 bg-gray-50/80 backdrop-blur-sm w-8 h-8 rounded-full flex items-center justify-center transition hover:bg-gray-100/80">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </a>
+
+        <div class="text-center mb-8">
+            <div class="w-20 h-20 bg-gradient-to-br from-red-400 to-red-600 text-white rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-lg transform rotate-3 hover:rotate-0 transition-transform duration-300">
+                <i data-lucide="upload-cloud" class="w-10 h-10"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-900">Upload Your Story</h1>
+            <p class="text-gray-500 text-sm mt-1">Share your recovery journey with others.</p>
+        </div>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data" class="space-y-6" id="uploadForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Video Title</label>
+                <input type="text" name="title" required placeholder="e.g. My Recovery from Back Pain" 
+                    class="w-full border border-gray-200 p-4 rounded-xl bg-gray-50 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition font-medium">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Video File</label>
+                <div class="border-2 border-dashed border-gray-200 rounded-2xl p-8 text-center hover:bg-red-50/50 hover:border-red-200 transition cursor-pointer relative group overflow-hidden" id="dropZone">
+                    
+                    <input type="file" name="file" accept="video/*" required 
+                        class="absolute inset-0 opacity-0 cursor-pointer z-10" id="fileInput">
+                    
+                    <div class="space-y-2">
+                        <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto group-hover:bg-white transition">
+                            <i data-lucide="video" class="w-6 h-6 text-gray-400 group-hover:text-red-500 transition"></i>
+                        </div>
+                        <p class="text-sm font-bold text-gray-700" id="fileName">Click or Drag video here</p>
+                        <p class="text-xs text-gray-400">MP4, MOV, AVI (Max 50MB)</p>
+                    </div>
+
+                    <!-- Video Preview Container -->
+                    <video id="videoPreview" class="hidden absolute inset-0 w-full h-full object-cover rounded-2xl z-0 bg-black" autoplay muted loop></video>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-red-200 transition transform active:scale-95 flex items-center justify-center gap-2" id="submitBtn">
+                <span id="btnText">Upload Now</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+</body>
+</html>

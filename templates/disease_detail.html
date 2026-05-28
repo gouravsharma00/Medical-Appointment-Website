@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ disease.name }} - Treatment at Prabhu Dayal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/disease.css') }}">
+</head>
+<body class="bg-slate-50">
+
+    <nav class="bg-white border-b border-gray-100 px-6 py-4 sticky top-0 z-50">
+        <div class="max-w-[1200px] mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center gap-2 text-gray-500 hover:text-[#2d5a3f] font-bold transition">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i> Back to Home
+            </a>
+            <h1 class="font-bold text-lg text-[#2d5a3f] hidden sm:block">Prabhu Dayal Hospital</h1>
+            <a href="/#contact" class="bg-[#f28e33] text-white px-5 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-[#d97d2a] transition">Book Now</a>
+        </div>
+    </nav>
+
+    <header class="relative bg-[#1a3221] text-white py-20 overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/medical-icons.png')]"></div>
+        <div class="max-w-[1000px] mx-auto px-6 relative z-10 text-center">
+            <div class="inline-block bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-sm font-medium mb-6 animate-fade-in">
+                Ayurvedic & Physiotherapy Care
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 animate-slide-up">{{ disease.name }}</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed animate-slide-up delay-100">
+                {{ disease.short_desc }}
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-[1000px] mx-auto px-6 py-16">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            
+            <div class="md:col-span-2 space-y-12">
+                
+                <section class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-red-50 text-red-500 rounded-lg flex items-center justify-center"><i data-lucide="activity"></i></span>
+                        Common Symptoms
+                    </h2>
+                    <ul class="space-y-4">
+                        {% for symptom in disease.symptoms %}
+                        <li class="flex items-start gap-3 text-gray-600">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-red-400 mt-1 shrink-0"></i>
+                            <span>{{ symptom }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+
+                <section class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-green-50 text-[#2d5a3f] rounded-lg flex items-center justify-center"><i data-lucide="stethoscope"></i></span>
+                        Our Treatment Plan
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        {{ disease.treatment_desc }}
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-[#f1f5f2] p-4 rounded-xl">
+                            <h3 class="font-bold text-[#2d5a3f] mb-1">Ayurveda</h3>
+                            <p class="text-sm text-gray-600">Herbal oils & Potli massage</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl">
+                            <h3 class="font-bold text-blue-700 mb-1">Physiotherapy</h3>
+                            <p class="text-sm text-gray-600">Manual therapy & Exercises</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <aside class="md:col-span-1 space-y-6">
+                
+                <div class="bg-white p-6 rounded-3xl shadow-md border border-gray-100 text-center">
+                    <div class="w-20 h-20 bg-gray-100 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">👨‍⚕️</div>
+                    <h3 class="font-bold text-gray-800">Dr. Prabhu Dayal</h3>
+                    <p class="text-sm text-[#2d5a3f] font-bold mb-4">40+ Years Experience</p>
+                    <p class="text-xs text-gray-500 mb-6">"We treat the root cause, not just the pain."</p>
+                    <a href="/#contact" class="block w-full bg-[#2d5a3f] text-white py-3 rounded-xl font-bold hover:bg-[#1a3221] transition">Consult Now</a>
+                </div>
+
+                <div class="bg-orange-50 p-6 rounded-3xl border border-orange-100">
+                    <h3 class="font-bold text-gray-800 mb-4">Need Help?</h3>
+                    <div class="space-y-3 text-sm">
+                        <a href="tel:9255520063" class="flex items-center gap-3 text-gray-600 hover:text-orange-600 font-medium">
+                            <i data-lucide="phone" class="w-4 h-4"></i> +91 92555 20063
+                        </a>
+                        <a href="https://wa.me/919255520063" class="flex items-center gap-3 text-gray-600 hover:text-green-600 font-medium">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Us
+                        </a>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-10 mt-10 text-center">
+        <p class="text-gray-400 text-sm">© 2026 Prabhu Dayal Hospital. All rights reserved.</p>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

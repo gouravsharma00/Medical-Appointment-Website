@@ -1,0 +1,24 @@
+/* static/css/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+
+/* Custom Animations */
+.fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+.hover-card { transition: all 0.3s ease; }
+.hover-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+
+/* Form Styles */
+.form-input { 
+    width: 100%; 
+    background-color: #334155; 
+    border: none; 
+    border-radius: 0.75rem; 
+    padding: 1rem 1.5rem; 
+    color: white; 
+    outline: none;
+}
+.form-input:focus { ring: 2px solid #dc2626; }

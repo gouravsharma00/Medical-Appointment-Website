@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ video.title }} - Watch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-black min-h-screen text-white">
+
+    <nav class="absolute top-0 w-full p-6 z-10 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent">
+        <a href="/videos" class="flex items-center gap-2 text-gray-300 hover:text-white transition font-bold">
+            <i data-lucide="arrow-left"></i> Back to Gallery
+        </a>
+    </nav>
+
+    <div class="container mx-auto px-6 h-screen flex flex-col justify-center max-w-5xl">
+        <div class="w-full aspect-video bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border border-gray-800">
+            <video src="{{ video.video_url }}" controls autoplay class="w-full h-full"></video>
+        </div>
+
+        <div class="mt-6">
+            <h1 class="text-3xl font-bold">{{ video.title }}</h1>
+            <div class="flex items-center gap-4 mt-3 text-gray-400">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center font-bold text-sm text-white">
+                        {{ video.uploader_name[0] }}
+                    </div>
+                    <span class="text-white font-medium">{{ video.uploader_name }}</span>
+                </div>
+                <span>•</span>
+                <span>{{ video.views }} views</span>
+                <span>•</span>
+                <span>{{ video.upload_date }}</span>
+            </div>
+        </div>
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
